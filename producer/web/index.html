@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#21132e">
+<meta name="referrer" content="no-referrer">
+<title>Redação · Helen of Code</title>
+<link rel="icon" href="/mark.png">
+<link rel="stylesheet" href="/desk.css">
+<script src="/desk.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="mast">
+    <div class="signature"><span>24/7</span> Helen <em>of</em> Code</div>
+    <span class="edition">Redação</span>
+    <details id="account" hidden><summary>Acesso</summary><div class="session">
+      <p>Para entrar de novo depois de sair, você vai precisar de um novo código.</p>
+      <button id="logout" type="button">Sair deste aparelho</button>
+    </div></details>
+  </div>
+</header>
+<main>
+  <p id="status" role="status"></p>
+  <div id="issue" role="alert" hidden></div>
+  <section id="pair" hidden aria-labelledby="pair-title">
+    <div class="stamp"><img src="/mark.png" alt=""></div>
+    <h1 id="pair-title">Revisão de textos</h1>
+    <p>Abra o arquivo de acesso no computador e use o código da Helena para conectar este aparelho.</p>
+    <form id="login">
+      <label for="pin">Código de 9 dígitos</label>
+      <input id="pin" type="text" maxlength="11" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{9,11}" required>
+      <button type="submit" class="primary">Entrar na redação</button>
+    </form>
+    <p class="muted">Use o código da rede em que você está, Wi-Fi de casa ou Tailscale. Cada código vale uma vez.</p>
+  </section>
+  <section id="desk" aria-labelledby="desk-title" hidden>
+    <div id="guide" hidden>
+      <div><span>Na saída</span><strong id="current" lang="en"></strong><button type="button" id="reviewNow" hidden>Ver texto</button></div>
+      <div><span id="starts">A seguir</span><strong id="next" lang="en"></strong><button type="button" id="reviewNext" hidden>Ver texto</button></div>
+    </div>
+    <details id="timeline" hidden>
+      <summary>Próximos slides e datas</summary>
+      <p class="muted">Horários de Brasília. A data de cada prova segue o dia em UTC.</p>
+      <ol id="schedule"></ol>
+    </details>
+    <div class="row">
+      <h1 id="desk-title">Textos</h1>
+      <button id="compose" class="secondary" type="button">+ Escrever</button>
+    </div>
+    <p id="rule">Aprove o título e o texto juntos. Editar retira a versão anterior da grade. Só provas diretas com data podem entrar sem revisão.</p>
+    <form id="write" class="write" hidden>
+      <label for="draftKind">Formato</label>
+      <select id="draftKind"><option value="news">Notícia</option><option value="slide">Slide de 15 s</option></select>
+      <label id="freshTitleLabel" hidden>Título em inglês<input id="freshTitle" maxlength="40" lang="en"></label>
+      <label for="fresh">Texto em inglês</label>
+      <textarea id="fresh" maxlength="94" lang="en" rows="3" required></textarea>
+      <small id="balance">0 / 94</small>
+      <div class="actions"><button type="submit" class="primary">Salvar na fila</button><button id="cancel" type="button">Cancelar</button></div>
+    </form>
+    <nav aria-label="Filtrar pela decisão" id="filters">
+      <button type="button" data-mode="pending" aria-pressed="true">Pendentes <span></span></button>
+      <button type="button" data-mode="approved" aria-pressed="false">Aprovados <span></span></button>
+      <button type="button" data-mode="rejected" aria-pressed="false">Recusados <span></span></button>
+    </nav>
+    <div class="tools">
+      <select aria-label="Filtrar por tipo" id="kind"><option value="all">Todos os tipos</option><option value="slide">Slides</option><option value="show">Programas</option><option value="news">Notícias</option></select>
+      <button type="button" id="sync">Atualizar</button>
+    </div>
+    <p id="notice" role="status"></p>
+    <div id="list"></div>
+    <p id="empty" hidden></p>
+  </section>
+  <noscript>Ative o JavaScript para revisar os textos.</noscript>
+</main>
+<template id="entry">
+  <article>
+    <div class="meta"><strong></strong><span></span></div>
+    <div class="copy"><h2 lang="en" tabindex="-1"></h2><p lang="en" class="script" hidden></p></div>
+    <p class="placement"></p>
+    <details class="reference"><summary>Contexto e fonte</summary><p></p><small></small></details>
+    <form class="edit" hidden>
+      <label class="titleEdit" hidden>Título em inglês<input lang="en" maxlength="40"></label>
+      <label>Texto em inglês<textarea lang="en" required rows="3"></textarea></label>
+      <small></small>
+      <div class="actions"><button type="submit" class="primary">Salvar na fila</button><button type="button" data-action="cancel">Cancelar</button></div>
+    </form>
+    <div class="actions decisions"></div>
+  </article>
+</template>
+</body></html>

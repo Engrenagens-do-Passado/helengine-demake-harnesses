@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<title>24/7 Helen of Code Channel</title>
+<link rel="stylesheet" href="studio.css">
+<script defer src="art.js"></script>
+<script defer src="playout.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <div id="fpsMeter" hidden role="group" aria-label="Frames per second">
+    <strong>FPS</strong>
+    <span id="rateLabel"></span><b id="renderFps"></b>
+    <span>FILE</span><b id="fileFps"></b>
+  </div>
+  <div class="wordmark" aria-label="24/7 Helen of Code Channel">
+    <b>24/7</b> <span>Helen <em>of</em> Code</span> <small>Channel</small>
+  </div>
+  <svg class="pulse" viewBox="0 0 144 50" aria-hidden="true">
+    <path d="M2 27h27l7-10 9 18L58 3l14 43 10-19h12l6-9 8 17 5-8h29" stroke="currentColor" stroke-linejoin="round" stroke-width="3" fill="none"/>
+  </svg>
+  <span id="mode">Preview</span><time id="clock"></time>
+  <div id="rigMeter" hidden role="group" aria-label="Hardware and environment">
+    <b id="hardware"></b><span id="api"></span>
+    <svg viewBox="0 0 42 62" aria-hidden="true"><path fill="currentColor" d="M17 3L2 35l14-3-6 28 30-39-17 4L36 3Z"/></svg>
+  </div>
+</header>
+<section aria-label="Programme video or verified report">
+  <video playsinline preload="auto"></video><video hidden muted playsinline preload="auto"></video>
+  <div id="startupStats" hidden>
+    <strong id="startupTitle"></strong>
+    <span id="startupScope"></span>
+    <div class="startupMeters"><div><b id="presented"></b>Presented / source frames</div>
+    <div><b id="measured"></b>Presentation FPS</div></div>
+    <div id="frameGauge" class="bar" aria-hidden="true"></div>
+    <small id="startupAudio"></small>
+  </div>
+  <div id="report" hidden>
+    <div id="sceneArt" role="img" aria-label="Layered geometry diagram"></div>
+    <b>SP_Prison</b>
+    <h1>Offline scene inventory</h1>
+    <dl>
+      <div><dt>Objects</dt><dd id="objects"></dd></div>
+      <div><dt>Imported models</dt><dd id="models"></dd></div>
+      <div><dt>Textures</dt><dd id="textures"></dd></div>
+      <div><dt>Layers</dt><dd id="layers"></dd></div>
+      <div><dt>Triangles</dt><dd id="triangles"></dd></div>
+    </dl>
+    <p>Report · SHA-256 <span id="hash"></span></p>
+  </div>
+  <div id="tableReport" hidden>
+    <div class="sheet">
+      <span id="edition"></span>
+      <h1 id="gameTitle"></h1>
+      <p class="formats"><span id="formats"></span><span id="revision"></span></p>
+      <div class="totals"><div><small id="validLabel">Files with tables read</small><b id="valid"></b></div>
+        <div><small id="examinedLabel">Files checked</small><b id="examined"></b></div>
+        <div><small id="errorLabel">Errors</small><b id="errors"></b></div></div>
+      <div id="comparison">
+        <div><span></span><i class="bar"></i><b></b></div>
+        <div><span></span><i class="bar"></i><b></b></div>
+      </div>
+      <p class="detail"><span><span id="importsLabel">Import entries</span> <b id="imports"></b></span><span><span id="exportsLabel">Export entries</span> <b id="exports"></b></span></p>
+    </div>
+  </div>
+  <div id="menuFrames" hidden></div>
+  <div id="mips" hidden>
+    <figure><figcaption><b>512 × 512</b><span id="highMip"></span></figcaption><div class="sample" id="high"></div></figure>
+    <figure><figcaption><b>32 × 32</b><span id="lowMip"></span></figcaption><div class="sample" id="low"></div></figure>
+  </div>
+  <div id="frames" hidden>
+    <figure>
+      <figcaption><b>Gears of War</b><span>Original · PC</span></figcaption>
+      <div class="film" id="pcStill"></div>
+      <div class="shotDate"><span>Recorded <time id="pcDate"></time></span><span id="pcHash"></span></div>
+    </figure>
+    <figure>
+      <figcaption><b>Engrenagens do Passado</b><span id="demoPort"></span></figcaption>
+      <div class="film" id="demoStill"></div>
+      <div class="shotDate"><span>Recorded <time id="demoDate"></time></span><span id="demoHash"></span></div>
+    </figure>
+  </div>
+  <svg id="links" role="img" viewBox="0 0 1200 675" hidden></svg>
+  <div id="scan" hidden>
+    <h1>UE3 package tables</h1>
+    <table>
+      <thead><tr><th scope="col">PC game</th><th scope="col" class="scaleTitle">Files</th><th scope="col">Read</th><th scope="col">Checked</th><th scope="col">Errors</th></tr></thead>
+      <tbody id="scanRows"></tbody>
+      <tfoot><tr><th scope="row" colspan="2">Total</th><td id="readSum"></td><td id="testedSum"></td><td id="errorSum"></td></tr></tfoot>
+    </table>
+    <div class="scope" id="scanScope"></div>
+  </div>
+  <div id="explainer" hidden>
+    <div id="cardArt" role="img"></div>
+    <div class="script"><h1 id="question"></h1><p id="answer"></p></div>
+  </div>
+  <div id="fault">24/7 Helen of Code Channel</div>
+  <button id="sound" hidden>Enable game audio</button>
+</section>
+<aside>
+  <div class="hero">
+    <svg class="burst" viewBox="0 0 420 250" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="var(--rose)" d="M-10 -40H430V270H-10Z"/>
+      <path fill="var(--lemon)" d="M-20 4L140 72 98 -24 193 54 204 -20 233 52 318 -24 291 69 434 3 323 98 440 87 337 142 450 181 326 175 403 270 265 211 250 297 191 215 82 280 116 194 -30 246 82 151 -20 153 53 110 -20 70 121 93Z"/>
+      <path fill="var(--cream)" d="M23 19L169 100 164 53 206 94 265 8 254 86 364 33 286 121 418 107 299 161 359 246 245 185 208 240 164 189 21 225 119 143 48 121 124 119Z"/>
+    </svg>
+    <img src="helen.png" alt="Helen laughing in her lab coat">
+    <svg class="doodles" viewBox="0 0 420 250" aria-hidden="true">
+      <defs>
+        <path id="spark" d="M0 -21Q2 -2 14 0Q2 1 0 21Q-2 1 -14 0Q-2 -2 0 -21Z"/>
+        <path id="heart" d="M0 5C-12 -16 -34 1 0 22C34 1 12 -16 0 5Z"/>
+        <path id="bolt" d="M0 0L-8 34 8 29 0 66 34 14 15 19 28 -7Z"/>
+      </defs>
+      <g stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round" fill="var(--cream)">
+        <use href="#spark" x="134" y="45"/>
+        <use href="#spark" transform="translate(382 121) scale(.78)"/>
+        <use href="#spark" transform="translate(58 208) scale(.65)"/>
+        <use href="#heart" fill="var(--rose)" transform="translate(91 84) rotate(-24) scale(1.2)"/>
+        <use href="#heart" fill="var(--rose)" transform="translate(329 36) rotate(23) scale(.92)"/>
+        <use href="#bolt" fill="var(--lime)" transform="translate(30 39) rotate(-44) scale(1.05)"/>
+        <use href="#bolt" fill="var(--lime)" transform="translate(382 36) rotate(22) scale(.9)"/>
+      </g>
+      <g stroke="var(--ink)" stroke-width="6" stroke-linecap="round">
+        <path d="M102 22L116 37M89 42L106 50M106 65L94 65M352 158L382 150M353 169L393 177M350 182L368 195"/>
+      </g>
+    </svg>
+  </div>
+  <div class="facts">
+    <img id="logo" alt="">
+    <b id="platform"></b><span id="method"></span>
+    <div class="proof-date"><span id="basis"></span> <time id="proof"></time></div>
+  </div>
+</aside>
+<div class="source">
+  <div class="program"><small id="now-label">On now</small><strong id="show"></strong></div>
+  <div class="game"><small id="series">Helengine Demake Harnesses</small><b id="gameName">Engrenagens do Passado</b></div>
+</div>
+<div class="coming">
+  <div class="cue"><small>Up next <span id="countdown"></span></small><strong id="next"></strong></div>
+  <span class="plate"><img id="nextLogo" alt=""></span>
+</div>
+<div class="timeline"><div id="fill"></div></div>
+<footer>
+  <strong id="ribbon"></strong>
+  <span id="timing"></span>
+  <span id="wire"></span>
+  <span id="tail"></span>
+</footer>
+</main>
+</body></html>

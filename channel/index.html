@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<title>24/7 Helen of Code Channel</title>
+<link rel="stylesheet" href="studio.css">
+<script defer src="playout.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <div class="wordmark" aria-label="24/7 Helen of Code Channel">
+    <b>24/7</b> <span>Helen <em>of</em> Code</span> <small>Channel</small>
+  </div>
+  <svg class="pulse" viewBox="0 0 144 50" aria-hidden="true">
+    <path d="M2 27h27l7-10 9 18L58 3l14 43 10-19h12l6-9 8 17 5-8h29" stroke="currentColor" stroke-linejoin="round" stroke-width="3" fill="none"/>
+  </svg>
+  <span id="mode">Preview</span><time id="clock"></time>
+</header>
+<section aria-label="Recorded gameplay">
+  <video playsinline preload="auto"></video><video hidden playsinline preload="auto"></video>
+  <div id="fault">24/7 Helen of Code Channel</div>
+  <button id="sound" hidden>Enable game audio</button>
+</section>
+<div class="source">
+  <div class="game"><small>Helengine Demake Harnesses</small><span id="title">Engrenagens do Passado</span></div>
+</div>
+<aside>
+  <div class="hero">
+    <svg class="burst" viewBox="0 0 420 250" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="var(--rose)" d="M-10 -40H430V270H-10Z"/>
+      <path fill="var(--lemon)" d="M-20 4L140 72 98 -24 193 54 204 -20 233 52 318 -24 291 69 434 3 323 98 440 87 337 142 450 181 326 175 403 270 265 211 250 297 191 215 82 280 116 194 -30 246 82 151 -20 153 53 110 -20 70 121 93Z"/>
+      <path fill="var(--cream)" d="M23 19L169 100 164 53 206 94 265 8 254 86 364 33 286 121 418 107 299 161 359 246 245 185 208 240 164 189 21 225 119 143 48 121 124 119Z"/>
+    </svg>
+    <img src="helen.png" alt="Helen laughing in her lab coat">
+    <svg class="doodles" viewBox="0 0 420 250" aria-hidden="true">
+      <defs>
+        <path id="spark" d="M0 -21Q2 -2 14 0Q2 1 0 21Q-2 1 -14 0Q-2 -2 0 -21Z"/>
+        <path id="heart" d="M0 5C-12 -16 -34 1 0 22C34 1 12 -16 0 5Z"/>
+        <path id="bolt" d="M0 0L-8 34 8 29 0 66 34 14 15 19 28 -7Z"/>
+      </defs>
+      <g stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round" fill="var(--cream)">
+        <use href="#spark" x="134" y="45"/>
+        <use href="#spark" transform="translate(382 121) scale(.78)"/>
+        <use href="#spark" transform="translate(58 208) scale(.65)"/>
+        <use href="#heart" fill="var(--rose)" transform="translate(91 84) rotate(-24) scale(1.2)"/>
+        <use href="#heart" fill="var(--rose)" transform="translate(329 36) rotate(23) scale(.92)"/>
+        <use href="#bolt" fill="var(--lime)" transform="translate(30 39) rotate(-44) scale(1.05)"/>
+        <use href="#bolt" fill="var(--lime)" transform="translate(382 36) rotate(22) scale(.9)"/>
+      </g>
+      <g stroke="var(--ink)" stroke-width="6" stroke-linecap="round">
+        <path d="M102 22L116 37M89 42L106 50M106 65L94 65M352 158L382 150M353 169L393 177M350 182L368 195"/>
+      </g>
+    </svg>
+  </div>
+  <div class="facts">
+    <img id="logo" alt="">
+    <b id="platform"></b><span id="method"></span>
+  </div>
+</aside>
+<div class="coming">
+  <div class="cue"><small>Up next</small><strong id="next"></strong></div>
+  <span class="plate"><img id="nextLogo" alt=""></span>
+</div>
+<div class="timeline"><div id="fill"></div></div>
+</main>
+</body>
+</html>

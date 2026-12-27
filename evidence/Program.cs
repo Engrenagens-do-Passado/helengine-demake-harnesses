@@ -1,0 +1,13 @@
+using Helen.Air;
+if(args is ["dates",var root,var game,var output])Provenance.Build(root,game,output);
+else if(args is ["inventory",var path])Console.WriteLine(Library.Attest(path));
+else if(args is ["tables",var reports,var harness,var channel])CheckTables.Verify(reports,harness,channel);
+else if(args is ["cameras",var path1,var channel1])CheckVisuals.Cameras(path1,channel1);
+else if(args is ["textures",var comparison,var conversion,var output2])CheckVisuals.Textures(comparison,conversion,output2);
+else if(args is ["survey",var manifest,var cli,var head])Survey.Run(manifest,cli,head);
+else if(args is ["survey",var install2,var bin2,var src2,var budget])Survey.Run(install2,bin2,src2,int.Parse(budget));
+else if(args is ["decoded",var tableBase,var titleDir,var sourceDir,var checks,var project,var tableId,..var again] && again.Length<=1)AuditPixels.Run(tableBase,titleDir,sourceDir,checks,project,tableId,again.SingleOrDefault());
+else if(args is ["levels",var channelRoot,var measurements])AudioLevels.Run(channelRoot,measurements);
+else if(args is ["post-levels",var activeRoot,var version,var receiver])AudioLevels.Post(activeRoot,version,receiver);
+else if(args is ["boards",var stationDir,var gameDir,var summaryFile,var newOutput])CheckBoards.Run(stationDir,gameDir,summaryFile,newOutput);
+else throw new ArgumentException("boards <station> <game> <reproduced summary> <new folder> | post-levels <station> <air bin> <new directory> | levels <station> <new audit directory> | decoded <table reports> <CLI dir> <texture reports> <new audit dir> <station> <table id> [full replay directory] | survey <installs.json> <cli directory> <source sha> [heap MiB] | cameras <editor review> <station> | textures <pixels> <conversion> <station> | dates <station> <game> <new file> | inventory <report> | tables <checks> <ue3-cli-dir> <station>");

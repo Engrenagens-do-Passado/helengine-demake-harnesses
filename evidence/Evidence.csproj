@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework><OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../air/PackageTables.cs" Link="PackageTables.cs"/>
+    <Compile Include="../air/VisualProof.cs" Link="VisualProof.cs"/>
+    <Compile Include="../air/DecodeProof.cs" Link="DecodeProof.cs"/>
+    <Compile Include="../air/PlaybackLevels.cs" Link="PlaybackLevels.cs"/>
+    <Compile Include="../air/ProofBoards.cs" Link="ProofBoards.cs"/>
+    <Compile Include="../air/BoardData.cs" Link="BoardData.cs"/>
+    <Compile Include="../air/MipBoards.cs" Link="MipBoards.cs"/>
+    <Compile Include="../air/CaseLibrary.cs" Link="CaseLibrary.cs"/>
+    <Compile Include="../air/MenuBoards.cs" Link="MenuBoards.cs"/>
+    <Compile Include="../air/Kismet.cs" Link="Kismet.cs"/>
+    <None Include="../air/kismet.json" Link="kismet.json" CopyToOutputDirectory="PreserveNewest"/>
+    <Compile Include="../air/Proof.cs" Link="Proof.cs"/>
+    <Compile Include="../air/Provenance.cs" Link="Provenance.cs"/>
+  </ItemGroup>
+  <PropertyGroup Condition="'$(EngineRoot)'!=''">
+    <DefineConstants>$(DefineConstants);HAS_ENGINE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(EngineRoot)'!=''">
+    <Reference Include="helengine.nativeownership"><HintPath>$(EngineRoot)/helengine.nativeownership/bin/Release/net8.0/helengine.nativeownership.dll</HintPath></Reference>
+    <Reference Include="helengine.painting"><HintPath>$(EngineRoot)/helengine.painting/bin/Release/net9.0/helengine.painting.dll</HintPath></Reference>
+    <Reference Include="helengine.core"><HintPath>$(EngineRoot)/helengine.core/bin/Release/net9.0/helengine.core.dll</HintPath></Reference>
+    <Reference Include="helengine.files"><HintPath>$(EngineRoot)/helengine.files/bin/Release/net9.0/helengine.files.dll</HintPath></Reference>
+    <Reference Include="helengine.baseplatform"><HintPath>$(EngineRoot)/helengine.baseplatform/bin/Release/net9.0/helengine.baseplatform.dll</HintPath></Reference>
+    <Reference Include="helengine.shader"><HintPath>$(EngineRoot)/helengine.shader/bin/Release/net9.0/helengine.shader.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

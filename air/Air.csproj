@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UseAppHost>false</UseAppHost>
+    <EnableDefaultContentItems>false</EnableDefaultContentItems>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../producer/DeskBook.cs" Link="DeskBook.cs" />
+    <Content Include="../review/proofs/replay-20261220/*.png;../review/proofs/replay-20261220/dx9*.mp4;../review/proofs/replay-20261220/replay.json" Link="studies/replay/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../review/proofs/dx9-20261219/*.png;../review/proofs/dx9-20261219/dx9*.mp4;../review/proofs/dx9-20261219/dx9.json" Link="studies/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../review/proofs/play-20261219/*.png;../review/proofs/play-20261219/play*.mp4;../review/proofs/play-20261219/play.json" Link="studies/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../review/proofs/mips-1fb958f6/*.png;../review/proofs/mips-1fb958f6/samples.json" Link="mipmaps/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../review/proofs/ps1-20261218/*.mp4" Link="openings/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../review/proofs/menus-20261218/*.png;../review/proofs/menus-20261218/steps.json" Link="menus/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../review/proofs/ue3-20261218/*.png;../review/proofs/ue3-20261218/*.mp4;../review/proofs/events-20261218/*.png;../review/proofs/shapes-20261218/*.png;../review/proofs/orbit-20261218/*.png;../review/proofs/orbit-20261218/orbit.mp4;../review/proofs/orbit-20261218/studies.json" Link="studies/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="screen/**;dates.json;levels.json;kismet.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

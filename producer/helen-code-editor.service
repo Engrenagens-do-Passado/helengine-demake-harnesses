@@ -1,0 +1,18 @@
+[Unit]
+Description=Helen of Code private home editorial review
+StartLimitIntervalSec=0
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/dev/helprojs/helengine-demake-harnesses
+Environment=DOTNET_PROCESSOR_COUNT=2
+Environment=DOTNET_CLI_TELEMETRY_OPTOUT=1
+Environment=DOTNET_EnableDiagnostics=0
+ExecStart=%h/.dotnet/dotnet bin/desk-ui1/Studio.dll %h/dev/helprojs/helengine-demake-harnesses
+NoNewPrivileges=true
+Restart=always
+RestartSec=8
+UMask=0077
+
+[Install]
+WantedBy=default.target
